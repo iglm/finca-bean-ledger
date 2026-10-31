@@ -1,3 +1,4 @@
+import { mensajeAmable } from '@/lib/farm-errors';
 import { useState, type FormEvent } from 'react';
 import { useServerFn } from '@tanstack/react-start';
 import { useQueryClient } from '@tanstack/react-query';
@@ -72,7 +73,7 @@ function Equipo({ data }: { data: FarmData }) {
   const run = async (work: () => Promise<unknown>, ok: string) => {
     setBusy(true); setMsg('');
     try { await work(); await queryClient.invalidateQueries({ queryKey: farmQueryOptions.queryKey }); setMsg(ok); }
-    catch (e) { setMsg(e instanceof Error ? e.message : 'No se pudo completar.'); }
+    catch (e) { setMsg(mensajeAmable(e)); }
     finally { setBusy(false); }
   };
   if (data.rol === 'mayordomo') return (

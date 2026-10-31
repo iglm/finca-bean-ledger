@@ -1,4 +1,16 @@
 # Finca Cafetera v2
+- [x] Mini-ronda: planilla 100 kg y pase 100 kg verificados por separado: 40 → 60 kg CPS a factor 5; aviso de duplicación visible, costo real sin cambios.
+- [x] Mini-ronda: Excel/PDF descargados con confirmación, incluso con calidad antigua inválida; ejemplos de prueba 80/10/5/5 suman 100 %. El invitado real empieza vacío, sin semilla automática; registros personales intactos.
+- [x] Pulir captura: Inkling fijo y un único respaldo gratuito Gemma 4 31B, explicación, temperatura cero y modelo visible; protecciones verificadas en pruebas.
+- [ ] Verificar valores reales del texto de ejemplo con IA: Inkling rechazó el uso por restricción de OpenRouter (403, solo aplicaciones autorizadas); respaldo Gemma limitado temporalmente por el proveedor (429). No hubo borradores ni guardado.
+- [x] Unificar errores claros y verificar suma de calidades en el asistente: mensaje español sin JSON y confirmación bloqueada.
+- [x] Mejorar formatos Excel compatibles y verificar importación y guardado de actividad de $120.000 como invitado.
+- [x] Confirmar descargas, estructurar informe PDF con totales y revisar CPS equivalente y textos pegados; pase de 100 kg suma 20 kg (40 → 60) en el Panel, sin sumar secado.
+- [x] Quitar domicilio público y hacer visible la creación de fincas y lotes.
+- [x] Integrar captura de todos los registros con IA gratuita de OpenRouter y revisión antes de guardar; conexión y respuesta FREE verificadas.
+- [x] Restringir OpenRouter a modelos FREE exclusivamente, sin sustitución por modelos de pago.
+- [x] Añadir informes descargables Excel/PDF, formatos para llenar y carga de archivos con revisión; descargas e importación Excel verificadas como invitado, extracción de PDF con texto verificada.
+- [ ] Verificar captura IA y guardado de sus resultados dentro de una cuenta: pendiente iniciar sesión en la vista previa (la cuenta del solicitante no pudo obtenerse automáticamente).
 - [x] Incorporar política de privacidad entregada el 30/10/2026 y contacto mateotabares7@gmail.com, conciliando su texto con acceso compartido y transferencia voluntaria de invitado.
 - [x] Revisar hoja-cafetera-limpia.xlsx y extraer catálogo; no atribuir normas inexistentes a la fuente.
 - [x] Implementar parámetros por finca, ámbitos y periodos comunes, curva de producción y cálculos v2.

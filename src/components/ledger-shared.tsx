@@ -8,6 +8,8 @@ import { useCallback, useEffect, useState, useRef, cloneElement, isValidElement,
 import { currentUserId, isNetworkError, isOfflineId, pushOp, readQueue, writeQueue, type QueuedOp } from '@/lib/offline-queue';
 import { useGuestAccess } from './farm-access';
 import { guestFarmQueryOptions, mutateGuestFarm } from '@/lib/guest-farm';
+import { mensajeAmable } from '@/lib/farm-errors';
+export { mensajeAmable } from '@/lib/farm-errors';
 
 async function enqueue(op: QueuedOp) {
   const uid = await currentUserId();
@@ -64,9 +66,9 @@ export function useRecordActions() {
   }
   return {
     run, busy, error,
-    add: async (table: TableName, values: unknown): Promise<{ id: string }> => {
-      if (guest) return mutateGuestFarm({ op: 'add', table, id: crypto.randomUUID(), values });
-      const op: QueuedOp = { op: 'add', table, id: crypto.randomUUID(), values };
+    add: async (table: TableName, values: unknown, id: string = crypto.randomUUID()): Promise<{ id: string }> => {
+      if (guest) return mutateGuestFarm({ op: 'add', table, id, values });
+      const op: QueuedOp = { op: 'add', table, id, values };
       if (!navigator.onLine) return enqueue(op);
       try { return await add({ data: { table, values, id:op.id } }); } catch (e) { if (isNetworkError(e)) return enqueue(op); throw e; }
     },
@@ -174,17 +176,3 @@ export function useOfflineSync() {
   return { pendientes, online, syncing, error, sync };
 }
 
-/** Convierte errores de validación (a veces llegan como JSON) en un mensaje en español. */
-export function mensajeAmable(e: unknown): string {
-  const raw = e instanceof Error ? e.message : '';
-  if (!raw) return 'No se pudo guardar el cambio. Inténtalo de nuevo.';
-  try {
-    const parsed = JSON.parse(raw);
-    const list = Array.isArray(parsed) ? parsed : Array.isArray(parsed?.issues) ? parsed.issues : null;
-    if (list) {
-      const msgs = list.map((i: { message?: string }) => i?.message).filter((m: unknown): m is string => typeof m === 'string' && /[áéíóúñ]|[a-z] [a-z]/i.test(m));
-      return msgs.length ? Array.from(new Set(msgs)).join(' ') : 'Revisa los valores del formulario: hay datos fuera de rango.';
-    }
-  } catch { /* no es JSON */ }
-  return raw;
-}

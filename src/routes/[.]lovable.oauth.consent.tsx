@@ -1,3 +1,4 @@
+import { mensajeAmable } from '@/lib/farm-errors';
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -22,7 +23,8 @@ export const Route = createFileRoute("/.lovable/oauth/consent")({
     if (!data.session) throw redirect({ to: "/auth", search: { next: location.pathname + location.searchStr } });
   },
   loader: async ({ location }) => {
-    const id = new URLSearchParams(location.search).get("authorization_id")!;
+    const id = new URLSearchParams(location.search).get("authorization_id");
+    if (!id) throw new Error("Falta la autorización. Abre de nuevo el enlace del asistente.");
     const { data, error } = await oauth().getAuthorizationDetails(id);
     if (error) throw new Error("La solicitud venció o no es válida.");
     const immediate = data?.redirect_url ?? data?.redirect_to;
@@ -32,7 +34,7 @@ export const Route = createFileRoute("/.lovable/oauth/consent")({
   },
   component: Consent,
   errorComponent: ({ error }) => (
-    <main className="mx-auto max-w-md px-4 py-12"><h1 className="font-serif text-2xl font-bold">No se pudo cargar la autorización</h1><p className="mt-2 text-sm text-muted-foreground">{error instanceof Error ? error.message : String(error)}</p></main>
+    <main className="mx-auto max-w-md px-4 py-12"><h1 className="font-serif text-2xl font-bold">No se pudo cargar la autorización</h1><p className="mt-2 text-sm text-muted-foreground">{mensajeAmable(error)}</p></main>
   ),
 });
 

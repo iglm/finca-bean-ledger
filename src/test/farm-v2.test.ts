@@ -1,5 +1,5 @@
 import { describe,it,expect } from 'vitest';
-import { actualLaborCost,audit,budgetCost,cashFlow,density,estimated,harvestCost,kgConversions,profitability,saleSummary,saleTotals,variance,milestones,cycleIndicators } from '@/lib/farm-v2-calcs';
+import { actualLaborCost,audit,budgetCost,cashFlow,density,estimated,harvestCost,harvestEquivalent,kgConversions,profitability,saleSummary,saleTotals,variance,milestones,cycleIndicators } from '@/lib/farm-v2-calcs';
 import { catalogue,defaultCurve,defaultDistribution,parameterSchema,harvestSchema,laborLogSchema } from '@/lib/farm-v2';
 import { calidadSchema } from '@/lib/farm-records';
 import { createBackup,backupToFarm } from '@/lib/farm-backup';
@@ -10,6 +10,7 @@ if(!fertilizerLabor)throw new Error('Missing source fertilizer');
 const testSale={finca_id:fid,lote_id:lid,fecha:'2026-10-30',numero:'T1',comprador:'Cooperativa',factor_trilla:90,bonificacion:100000,deducciones:50000,tipo:'CPS' as const,kilos:125,base:2000000,unidad_venta:'kg' as const};
 const p=parameterSchema.parse({finca_id:fid,fecha:'2026-01-01',fuente:'Prueba',jornal:70000,precio_carga:2150000,factor:5,distribucion:defaultDistribution,curva:defaultCurve,saldo_inicial:0});
 describe('Reglas de Hoja Cafetera corregida',()=>{
+ it('a new 100 kg cherry pass adds 20 kg CPS at factor 5, independently of processed output',()=>{const passes=[{lote_id:lid,kilos:200}];expect(harvestEquivalent(passes,[{id:lid}],5)).toBe(40);expect(harvestEquivalent([...passes,{lote_id:lid,kilos:100}],[{id:lid}],5)).toBe(60);});
  it('margen del ciclo es neto sobre ingresos sin sumar saldo inicial',()=>{expect(cycleIndicators([{income:100,cost:60}],-20).margin).toBe(40);});
  it('125 kg son 1 carga y 10 arrobas',()=>expect(kgConversions(125)).toEqual({kg:125,arrobas:10,cargas:1}));
  it('la densidad se pondera por área',()=>expect(density([{area_ha:1,densidad_arboles:10000},{area_ha:3,densidad_arboles:6000}],7500,10000).value).toBe(7000));

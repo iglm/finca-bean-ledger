@@ -11,7 +11,7 @@ import { Recoleccion } from "./ledger-recoleccion";
 import { Calidad } from "./ledger-calidad";
 import { Inventario } from "./ledger-inventario";
 import { Ajustes } from "./ledger-ajustes";
-import { LogOut, CloudOff, RefreshCw, Wifi } from "lucide-react";
+import { LogOut, CloudOff, RefreshCw, Wifi, Plus, Trees } from "lucide-react";
 import { useOfflineSync } from "./ledger-shared";
 import { clearCache, currentUserId } from "@/lib/offline-queue";
 import { useEffect, useState } from "react";
@@ -25,9 +25,12 @@ import { BackupControls } from './ledger-backup';
 import { Link } from '@tanstack/react-router';
 import { useWebMCP } from 'use-webmcp-tool';
 import { runWebMCPTool } from '@/lib/webmcp-telemetry';
+import { LedgerAssistant } from './ledger-assistant';
 
 const TABS = [
   ['panel', 'Panel'],
+  ["lotes", "Fincas y lotes"],
+  ['asistente', 'IA, informes y formatos'],
   ['presupuesto', 'Presupuesto de labores'],
   ['flujo', 'Flujo de caja'],
   ['floracion', 'Floración y calendario'],
@@ -40,7 +43,6 @@ const TABS = [
   ["resumen", "Resumen histórico"],
   ["dinero", "Ingresos y egresos"],
   ["labores", "Actividades"],
-  ["lotes", "Fincas y lotes"],
   ["recoleccion", "Recolección"],
   ["calidad", "Calidad y cosecha"],
   ["inventario", "Inventario"],
@@ -53,8 +55,8 @@ export function FarmLedger({ guest = false }: { guest?: boolean }) {
 }
 
 function LedgerContent({ guest }: { guest: boolean }) {
-  const [tab, setTab] = useState<Tab>("panel");
   const { data } = useSuspenseQuery(guest ? guestFarmQueryOptions : farmQueryOptions);
+  const [tab, setTab] = useState<Tab>(data.fincas.length && data.lotes.length ? 'panel' : 'lotes');
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
@@ -116,8 +118,13 @@ function LedgerContent({ guest }: { guest: boolean }) {
         </div>
       )}
       <main className="mx-auto max-w-6xl px-4 py-6">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b pb-4 print:hidden">
+          <div className="flex items-center gap-2"><Trees className="size-5 text-primary"/><span className="font-semibold">{data.fincas.length} finca(s) · {data.lotes.length} lote(s)</span></div>
+          <div className="flex flex-wrap gap-2"><Button onClick={() => { setTab('lotes'); requestAnimationFrame(() => document.getElementById('crear-finca')?.focus()); }}><Plus/>Crear finca</Button><Button variant="outline" disabled={!data.fincas.length} onClick={() => { setTab('lotes'); requestAnimationFrame(() => document.getElementById('crear-lote')?.focus()); }}><Plus/>Crear lote</Button></div>
+        </div>
         <V2Scope data={data}>
         {tab === 'panel' && <V2Panel data={data} />}
+        {tab === 'asistente' && <LedgerAssistant data={data} />}
         {tab === 'presupuesto' && <LaborBudget key={tab} data={data} />}
         {tab === 'flujo' && <CashFlow data={data} />}
         {tab === 'floracion' && <FlowerCalendar data={data} />}

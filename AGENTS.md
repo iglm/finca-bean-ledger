@@ -24,3 +24,10 @@
 - Every lot belongs to a finca: the lot form defaults to an existing finca, and v2 screens that require a lot preselect the only lot in scope or stop with a Spanish message, so no record is saved outside a finca's scope.
 - Browser file downloads (backup JSON, CSV) append the anchor to the document and revoke the blob URL after a delay; a detached anchor or immediate revoke silently produces no file.
 - Agent integrations: MCP server lives in src/lib/mcp (read-only tools, OAuth via managed auth, caller-scoped RLS client); /auth honors a validated ?next= so OAuth consent survives sign-in.
+- Assisted capture uses authenticated server functions and explicit provider consent; guest files are parsed locally and never sent to AI, preserving local-only guest privacy.
+- Document imports share existing record schemas, validate all rows/references before writing, preserve generated IDs through generic CRUD, and retain unsaved rows on partial failure; this prevents orphaned references or silent data loss.
+- Excel/PDF modules are loaded dynamically in browser events, so document libraries do not enter SSR execution.
+- Report exports read stored rows independently of strict backup validation and show download success separately from capture errors, so legacy invalid records cannot block a report or hide its confirmation.
+- All user-visible validation errors use the shared farm-errors formatter so serialized schema diagnostics never leak into forms.
+- Assisted AI streaming and fixed free-only fallback live in farm-ai.server.ts; the authenticated function delegates to it to keep provider logic testable and server-only.
+- Excel templates retain one record discriminator plus schema-derived Spanish headers; imports accept both header languages and skip instruction/example rows to preserve old downloads.

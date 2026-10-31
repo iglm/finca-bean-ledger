@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, type ReactNode } from 'react';
 import type { FarmData } from '@/lib/farm-records';
 import { typedRecords, type Parameter, type Budget, type Harvest, type Sale, type Expense, type LaborLog } from '@/lib/farm-v2';
-import { actualLaborCost, budgetCost, estimated, harvestCost, saleTotals, vigente } from '@/lib/farm-v2-calcs';
+import { actualLaborCost, budgetCost, estimated, harvestCost, harvestEquivalent, saleTotals, vigente } from '@/lib/farm-v2-calcs';
 import { L, input } from './ledger-shared';
 import { reconciledIds } from '@/lib/farm-v2-reconcile';
 
@@ -38,7 +38,9 @@ export function useV2(data:FarmData){
   const totalCost=logs.reduce((sum,r)=>sum+actualLaborCost(r),0)+passes.reduce((sum,r)=>sum+harvestCost(r),0)+expenses.reduce((sum,r)=>sum+r.monto,0)+legacyExpenses+legacyActivities+legacyCollection+legacyExpensesSinLote+legacyActivitiesSinLote+legacyCollectionSinLote+(s.lote?sinLoteV2Cost:0);
   const estimatedLoads=p?estimated(lots,p.curva,s.year):null;
   const allPasses=s.lote?[...passes,...passesSinLote]:passes;
-  const harvested=allPasses.length||p?allPasses.reduce((sum,r)=>sum+r.kilos/(lots.find(l=>l.id===r.lote_id)?.factor_cereza_cps??p?.factor??5),0):null;const factorUsado=p?.factor??5;
+   const collection=data.recoleccion.filter(r=>legacyMatch(r)||(!s.lote&&r.fecha.startsWith(period)&&(!r.lote_id||!data.lotes.some(l=>l.id===r.lote_id))));
+   const cherries=[...allPasses,...collection];
+   const harvested=cherries.length||p?harvestEquivalent(cherries,lots,p?.factor??5):null;const factorUsado=p?.factor??5;
   const processed=data.beneficio.filter(b=>b.proceso==='Secado'&&legacyMatch({fecha:b.fecha_inicio,lote_id:b.lote_id})).reduce((sum,b)=>sum+b.kg_salida,0);
   const netSales=sales.reduce((sum,r)=>sum+saleTotals(r).neto,0);
   return {...s,period,lots,area,records,parameters,p,budget,passes,sales,expenses,logs,totalCost,sinLoteCost,estimatedLoads,harvested,processed,netSales,legacyExpenses,legacyActivities,legacyCollection,factorUsado,budgetTotal:budget&&p?budgetCost(budget,area,p.jornal):null};
