@@ -1,0 +1,16 @@
+{
+  "name": "Finca Cafetera — Libro de la finca",
+  "short_name": "Finca Cafetera",
+  "description": "Registro de ingresos, egresos, labores y recolección de la finca cafetera.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f3ec",
+  "theme_color": "#4a2e1b",
+  "lang": "es",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

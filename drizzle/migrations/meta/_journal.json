@@ -1,0 +1,48 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1793102903230,
+      "tag": "0000_private_farm_records",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793181968794,
+      "tag": "0001_farm_expansion_30_mejoras",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793183422795,
+      "tag": "0002_compartir_finca",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1793360030652,
+      "tag": "0003_finca_v2_records",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1793360234118,
+      "tag": "0004_restore_farm_backup",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1793360267933,
+      "tag": "0005_complete_inventory_restore",
+      "breakpoints": true
+    }
+  ]
+}

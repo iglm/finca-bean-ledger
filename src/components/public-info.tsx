@@ -1,0 +1,5 @@
+import { Link } from '@tanstack/react-router';
+import { Button } from './ui/button';
+import type { ReactNode } from 'react';
+export function PublicInfo({title,children}:{title:string;children:ReactNode}){return <main className="mx-auto max-w-3xl px-5 py-10"><p className="mb-3 text-sm font-semibold text-primary">Finca Cafetera</p><h1 className="mb-8 font-serif text-3xl font-bold">{title}</h1><div className="space-y-6 leading-relaxed">{children}</div><nav className="mt-10 flex flex-wrap gap-3 border-t pt-5"><Button asChild variant="outline"><Link to="/">Inicio</Link></Button><Button asChild variant="outline"><Link to="/auth">Mi cuenta</Link></Button><Button asChild variant="outline"><Link to="/invitado">Entrar como invitado</Link></Button></nav></main>;}
+export function infoHead(title:string,description:string){return {meta:[{title:`${title} — Finca Cafetera`},{name:'description',content:description},{property:'og:title',content:`${title} — Finca Cafetera`},{property:'og:description',content:description},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary'}]};}
