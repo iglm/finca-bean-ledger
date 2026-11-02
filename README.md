@@ -1,29 +1,66 @@
-# Welcome to your Lovable project
+# ☕ Finca Cafetera — Finca Bean Ledger
 
-This project was built with [Lovable](https://lovable.dev).
+El **libro digital de la finca cafetera**: una aplicación web para llevar la administración completa de una finca de café, desde el lote hasta el costo por arroba.
 
-## Build with Lovable
+Desarrollada por **Lucas Mateo Tabares Franco**, Ingeniero Agrónomo y extensionista de la Federación Nacional de Cafeteros, pensando en el trabajo real del productor y del técnico en campo.
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+## 🔗 Enlaces
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- 📲 **Aplicación**: https://finca-bean-ledger.lovable.app
+- 🌐 **Sitio del proyecto**: https://iglm.github.io/finca-cafetera/
+- 🔒 [Política de privacidad](https://iglm.github.io/privacidad/) · [Términos de uso](https://iglm.github.io/terminos/)
 
-## Development
+## 📋 Qué hace
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+- **Fincas y lotes**: registro de la estructura productiva de la finca.
+- **Actividades y labores**: programación y registro de las labores del cultivo.
+- **Recolección**: planilla de recolección y liquidación de la cosecha.
+- **Calidad y beneficio**: factor de rendimiento y control del beneficio.
+- **Ingresos, egresos y ventas**: el flujo completo del dinero de la finca.
+- **Inventario**: existencias de insumos y de café.
+- **Costo por arroba y punto de equilibrio**: calculados automáticamente a partir de los registros, para saber cuánto cuesta producir y desde qué precio se gana.
+
+## 🚦 Estado del proyecto
+
+- ✅ Aplicación web publicada y en uso.
+- ✅ Ciclo de correcciones de las revisiones parciales cerrado.
+- 🔜 **Ruta a Google Play**: empaquetado con Capacitor → AAB firmado → prueba cerrada (≥12 probadores durante 14 días) → publicación en producción.
+- 📌 Trabajo conocido y registrado en los *issues* del repositorio.
+
+## 🛠️ Stack
+
+- **TanStack Start** + **React** + **TypeScript**
+- **Vite** como herramienta de construcción
+- **Tailwind CSS** + componentes **Radix UI** (shadcn)
+- **Supabase** / **Drizzle** para datos
+- **Vitest** para pruebas
+- Proyecto creado y editado con **Lovable**, sincronizado con este repositorio
+
+## 💻 Desarrollo local
+
+Requiere Node.js y npm.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
+git clone https://github.com/iglm/finca-bean-ledger.git
+cd finca-bean-ledger
 npm i
 npm run dev
 ```
 
-## Built with
+Scripts disponibles (ver `package.json`):
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+| Script | Acción |
+|---|---|
+| `npm run dev` | Servidor de desarrollo |
+| `npm run build` | Construcción de producción |
+| `npm run preview` | Vista previa de la construcción |
+| `npm run lint` | Revisión de código con ESLint |
+| `npm test` | Pruebas con Vitest |
+
+## 👤 Autor
+
+**Lucas Mateo Tabares Franco** — Ingeniero Agrónomo (Universidad de Caldas), extensionista de la Federación Nacional de Cafeteros, Sevilla, Valle del Cauca, Colombia.
+
+---
+
+Repositorio privado. © Lucas Mateo Tabares Franco. Todos los derechos reservados.
