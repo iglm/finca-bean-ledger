@@ -70,3 +70,9 @@ Repositorio privado. © Lucas Mateo Tabares Franco. Todos los derechos reservado
 - Privado: código y datos de fincas no se publican fuera de este repo.
 - Ningún secreto en git (claves de Supabase, tokens, `.env` reales).
 - Verificar por uso en el enlace desplegado antes de dar por buena una versión.
+
+## Estado y mantenimiento (2026-12-10)
+
+- Verificación por uso en enlace desplegado: finca/lote, labor, recolección, venta, inventario y costo por arroba con datos de prueba.
+- Ninguna versión se declara lista solo por compilar; se revisan móvil, contraste, textos exactos y datos persistidos.
+- Publicación en tiendas solo con ficha completa y palabra expresa de Lucas Mateo Tabares Franco.
