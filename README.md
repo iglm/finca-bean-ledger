@@ -94,6 +94,5 @@ propietario.
 
 ## ⚖️ Licencia
 
-Pendiente de decisión del autor. Hasta que se publique un archivo
-`LICENSE`, todos los derechos están reservados por **Lucas Mateo Tabares
-Franco** y el código no puede reutilizarse legalmente.
+Este proyecto se publica bajo la licencia [MIT](LICENSE).
+Copyright © 2026 **Lucas Mateo Tabares Franco**.
