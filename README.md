@@ -64,3 +64,9 @@ Scripts disponibles (ver `package.json`):
 ---
 
 Repositorio privado. © Lucas Mateo Tabares Franco. Todos los derechos reservados.
+
+## Reglas del repositorio
+
+- Privado: código y datos de fincas no se publican fuera de este repo.
+- Ningún secreto en git (claves de Supabase, tokens, `.env` reales).
+- Verificar por uso en el enlace desplegado antes de dar por buena una versión.
