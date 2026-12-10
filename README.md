@@ -96,3 +96,14 @@ propietario.
 
 Este proyecto se publica bajo la licencia [MIT](LICENSE).
 Copyright © 2026 **Lucas Mateo Tabares Franco**.
+
+<!-- ecosistema-lucas-mateo-2026-12-10 -->
+## Herramientas hermanas de campo
+
+- [agro-field-tools](https://github.com/iglm/agro-field-tools) —
+  calculadoras de campo de **Lucas Mateo Tabares Franco**: dosis de
+  ácidos húmicos con fuente, biodigestor en caneca y sondeo broca/roya
+  con ejemplos sintéticos.
+- [lucas-mateo-books-catalog](https://github.com/iglm/lucas-mateo-books-catalog)
+  — catálogo abierto de los libros del autor con DOI verificado.
+- Web del autor: [lucasmateo.cloud](https://lucasmateo.cloud)
