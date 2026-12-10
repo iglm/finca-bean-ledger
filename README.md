@@ -44,8 +44,12 @@ Requiere Node.js y npm.
 git clone https://github.com/iglm/finca-bean-ledger.git
 cd finca-bean-ledger
 npm i
+cp .env.example .env   # completa los valores de tu propio proyecto Supabase
 npm run dev
 ```
+
+Las variables necesarias están listadas, solo con nombres, en
+[`.env.example`](.env.example). Nunca subas un `.env` real.
 
 Scripts disponibles (ver `package.json`):
 
@@ -63,11 +67,11 @@ Scripts disponibles (ver `package.json`):
 
 ---
 
-Repositorio privado. © Lucas Mateo Tabares Franco. Todos los derechos reservados.
+© Lucas Mateo Tabares Franco. Licencia: ver la sección «Licencia» al final de este README.
 
 ## Reglas del repositorio
 
-- Privado: código y datos de fincas no se publican fuera de este repo.
+- Los datos de fincas de cada usuario son privados y nunca viven en este repositorio.
 - Ningún secreto en git (claves de Supabase, tokens, `.env` reales).
 - Verificar por uso en el enlace desplegado antes de dar por buena una versión.
 
@@ -76,3 +80,20 @@ Repositorio privado. © Lucas Mateo Tabares Franco. Todos los derechos reservado
 - Verificación por uso en enlace desplegado: finca/lote, labor, recolección, venta, inventario y costo por arroba con datos de prueba.
 - Ninguna versión se declara lista solo por compilar; se revisan móvil, contraste, textos exactos y datos persistidos.
 - Publicación en tiendas solo con ficha completa y palabra expresa de Lucas Mateo Tabares Franco.
+
+## 📸 Capturas y demostración
+
+- Aplicación en uso: https://finca-bean-ledger.lovable.app
+- Sitio del proyecto: https://iglm.github.io/finca-cafetera/
+
+## 🔐 Seguridad
+
+Ver [`SECURITY.md`](SECURITY.md): reporte privado de vulnerabilidades,
+ningún secreto en git y registros de finca protegidos por RLS por
+propietario.
+
+## ⚖️ Licencia
+
+Pendiente de decisión del autor. Hasta que se publique un archivo
+`LICENSE`, todos los derechos están reservados por **Lucas Mateo Tabares
+Franco** y el código no puede reutilizarse legalmente.
