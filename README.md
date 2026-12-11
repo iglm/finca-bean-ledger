@@ -1,8 +1,32 @@
-# ☕ Finca Cafetera — Finca Bean Ledger
+<p align="center"><img src="assets/readme-hero.svg" alt="Finca Cafetera — Lucas Mateo Tabares Franco" width="100%"></p>
 
-El **libro digital de la finca cafetera**: una aplicación web para llevar la administración completa de una finca de café, desde el lote hasta el costo por arroba.
+<p align="center">[![License: MIT](https://img.shields.io/badge/license-MIT-16a34a?style=flat-square)](LICENSE) [![TypeScript](https://img.shields.io/badge/TypeScript-0f3d24?style=flat-square&logo=typescript&logoColor=white)](https://github.com/iglm/finca-bean-ledger) [![Last commit](https://img.shields.io/github/last-commit/iglm/finca-bean-ledger?style=flat-square&color=f59e0b)](https://github.com/iglm/finca-bean-ledger/commits) [![Author](https://img.shields.io/badge/author-Lucas%20Mateo%20Tabares%20Franco-7c4a12?style=flat-square)](https://lucasmateo.cloud)</p>
 
-Desarrollada por **Lucas Mateo Tabares Franco**, Ingeniero Agrónomo y extensionista de la Federación Nacional de Cafeteros, pensando en el trabajo real del productor y del técnico en campo.
+<p align="center"><strong>Español</strong> · <a href="https://lucasmateo.cloud">lucasmateo.cloud</a> · <a href="https://github.com/iglm">Perfil de Lucas Mateo Tabares Franco</a></p>
+
+# Finca Cafetera
+
+Aplicación web para llevar la administración completa de una finca de café: lotes, labores, recolección, beneficio, dinero, inventario, costo por arroba y punto de equilibrio.
+
+## Arquitectura en una mirada
+
+```mermaid
+flowchart LR
+  A["🌱 Lotes"] --> B["🧑‍🌾 Labores"]
+  B --> C["🧺 Recolección"]
+  C --> D["⚙️ Beneficio y calidad"]
+  D --> E["💰 Ingresos y egresos"]
+  E --> F["📊 Costo por arroba"]
+```
+
+## Qué incluye
+
+| Módulo | Pregunta que responde |
+|---|---|
+| Lotes y labores | ¿Qué hay y qué se hizo? |
+| Recolección | ¿Cuánto entró y a quién se liquida? |
+| Beneficio | ¿Cuál fue el rendimiento? |
+| Dinero e inventario | ¿Cuánto cuesta producir y desde qué precio se gana? |
 
 ## 🔗 Enlaces
 
