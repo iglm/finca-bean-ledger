@@ -131,3 +131,65 @@ Copyright © 2026 **Lucas Mateo Tabares Franco**.
 - [lucas-mateo-books-catalog](https://github.com/iglm/lucas-mateo-books-catalog)
   — catálogo abierto de los libros del autor con DOI verificado.
 - Web del autor: [lucasmateo.cloud](https://lucasmateo.cloud)
+
+## 🔀 Flujos de trabajo
+
+Estos tres diagramas muestran cómo está armada Finca Cafetera, cómo la
+usa una familia cafetera en el día a día y cómo se verifica cada versión
+antes de darla por buena.
+
+### 1. Arquitectura
+
+La aplicación web registra la finca por módulos y calcula el costo por
+arroba desde esos registros; los datos de cada propietario quedan
+protegidos y nunca viven en este repositorio.
+
+```mermaid
+flowchart LR
+  A["📱 Caficultora o caficultor"] --> B["🌐 App web React y TanStack Start"]
+  B --> C["🌱 Lotes y labores"]
+  B --> D["🧺 Recolección y liquidación"]
+  B --> E["⚙️ Beneficio y calidad"]
+  B --> F["💰 Dinero e inventario"]
+  C --> G[("🗄️ Supabase con RLS por propietario")]
+  D --> G
+  E --> G
+  F --> G
+  G --> H["📊 Costo por arroba y punto de equilibrio"]
+  H --> A
+  I["🛠️ Lovable sincronizado con este repo"] --> B
+```
+
+### 2. Flujo de trabajo y uso paso a paso
+
+```mermaid
+flowchart TD
+  A["1. Crear la finca y sus lotes"] --> B["2. Programar y registrar las labores"]
+  B --> C["3. Anotar la recolección y liquidar la cosecha"]
+  C --> D["4. Registrar el beneficio y el factor de rendimiento"]
+  D --> E["5. Llevar ingresos, egresos, ventas e inventario"]
+  E --> F["6. Revisar costo por arroba y punto de equilibrio"]
+  F --> G{"¿El precio de venta deja ganancia?"}
+  G -->|Sí| H["✅ Vender y seguir registrando"]
+  G -->|No| I["🔎 Revisar labores, insumos y rendimiento"]
+  I --> B
+```
+
+### 3. Verificación y calidad
+
+Compilar no basta: cada versión se prueba con datos de prueba y se
+verifica por uso en el enlace desplegado antes de declararla lista.
+
+```mermaid
+flowchart TD
+  A["📥 Cambio en la aplicación"] --> B["🧪 npm test con Vitest y npm run lint"]
+  B --> C["🏗️ npm run build de producción"]
+  C --> D["📱 Verificar por uso en el enlace desplegado"]
+  D --> E{"¿Finca, lote, labor, recolección, venta e inventario persisten?"}
+  E -->|No| X["↩️ Corregir y repetir la verificación"]
+  X --> B
+  E -->|Sí| F{"¿El costo por arroba cuadra con los registros?"}
+  F -->|No| X
+  F -->|Sí| G["👀 Revisar móvil, contraste y textos exactos"]
+  G --> H["✅ Versión lista, sin secretos ni datos privados en git"]
+```
